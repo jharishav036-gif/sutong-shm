@@ -1,0 +1,93 @@
+{
+  "healthy_folds": [
+    2
+  ],
+  "pooled_damaged_detected": 321,
+  "pooled_damaged_total": 324,
+  "pooled_damaged_pct": 99.1,
+  "fold_0134_detected": 267,
+  "fold_0134_total": 270,
+  "healthy_detected": 0,
+  "healthy_total": 9,
+  "auc": 0.486,
+  "record_split_by_C": {
+    "C=0.01,cw=None": {
+      "healthy_detected": 0,
+      "healthy_total": 9,
+      "damaged_unique_detected": 54,
+      "damaged_detected_in_all_splits": 54,
+      "damaged_total": 54
+    },
+    "C=0.01,cw=balanced": {
+      "healthy_detected": 0,
+      "healthy_total": 9,
+      "damaged_unique_detected": 54,
+      "damaged_detected_in_all_splits": 52,
+      "damaged_total": 54
+    },
+    "C=0.1,cw=None": {
+      "healthy_detected": 0,
+      "healthy_total": 9,
+      "damaged_unique_detected": 54,
+      "damaged_detected_in_all_splits": 54,
+      "damaged_total": 54
+    },
+    "C=0.1,cw=balanced": {
+      "healthy_detected": 0,
+      "healthy_total": 9,
+      "damaged_unique_detected": 54,
+      "damaged_detected_in_all_splits": 53,
+      "damaged_total": 54
+    },
+    "C=1.0,cw=None": {
+      "healthy_detected": 0,
+      "healthy_total": 9,
+      "damaged_unique_detected": 54,
+      "damaged_detected_in_all_splits": 54,
+      "damaged_total": 54
+    },
+    "C=1.0,cw=balanced": {
+      "healthy_detected": 0,
+      "healthy_total": 9,
+      "damaged_unique_detected": 54,
+      "damaged_detected_in_all_splits": 54,
+      "damaged_total": 54
+    },
+    "C=10.0,cw=None": {
+      "healthy_detected": 0,
+      "healthy_total": 9,
+      "damaged_unique_detected": 54,
+      "damaged_detected_in_all_splits": 54,
+      "damaged_total": 54
+    },
+    "C=10.0,cw=balanced": {
+      "healthy_detected": 0,
+      "healthy_total": 9,
+      "damaged_unique_detected": 54,
+      "damaged_detected_in_all_splits": 54,
+      "damaged_total": 54
+    },
+    "C=100.0,cw=None": {
+      "healthy_detected": 0,
+      "healthy_total": 9,
+      "damaged_unique_detected": 54,
+      "damaged_detected_in_all_splits": 54,
+      "damaged_total": 54
+    },
+    "C=100.0,cw=balanced": {
+      "healthy_detected": 0,
+      "healthy_total": 9,
+      "damaged_unique_detected": 54,
+      "damaged_detected_in_all_splits": 53,
+      "damaged_total": 54
+    }
+  },
+  "pooled_dam_cp95": [
+    97.3,
+    99.8
+  ],
+  "healthy_cp95": [
+    0.0,
+    33.6
+  ]
+}
