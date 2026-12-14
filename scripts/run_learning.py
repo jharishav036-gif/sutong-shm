@@ -467,6 +467,7 @@ def main():
     ablation_rows = [dict(variant="full (PI-DL)", acc_mean=100 * accs.mean(),
                           acc_std=100 * accs.std(), u_mean=u_id_mean,
                           n_params=n_params)]
+    ablation_runs_all = {"full (PI-DL)": list(runs)}
     for variant, evid in (("no_gnn", True), ("no_cwt", True),
                           ("no_scalars", True), ("no_evidential", False)):
         ck = _load_ckpt(f"abl_{variant}") if not quick else None
@@ -483,6 +484,8 @@ def main():
                     _budget_note(done)
                     return 0
         a = np.array([q["acc"] for q in r])
+        ablation_runs_all[variant + (" (softmax CE)" if not evid
+                                     else "")] = r
         ablation_rows.append(dict(
             variant=variant + (" (softmax CE)" if not evid else ""),
             acc_mean=100 * a.mean(), acc_std=100 * a.std(),
@@ -597,6 +600,45 @@ def main():
                 else "LSTM" if r["kind"] == "lstm" else "Transformer",
                 round(r["acc_mean"], 2), round(r["acc_std"], 2)]
                for r in baseline_rows])
+    # per-run export (revision addition): the fold/seed-granular accuracies
+    # behind every mean/std table, so paired tests across models can be run
+    # on the archived numbers.  No computation is changed by this block.
+    _kind_name = {"svm": "SVM (RBF)", "rf": "Random Forest",
+                  "cnn": "1D-CNN", "lstm": "LSTM", "transformer":
+                  "Transformer"}
+    _per_run_rows = []
+    for variant_name, r_list in ablation_runs_all.items():
+        for q in r_list:
+            _per_run_rows.append(
+                [variant_name, q["fold"], q["seed"], q["n_train"],
+                 q["n_val"], q.get("best_epoch", ""), round(q["acc"], 4),
+                 round(q["ece"], 4) if np.isfinite(
+                     q.get("ece", np.nan)) else "",
+                 round(q["u"], 4) if np.isfinite(
+                     q.get("u", np.nan)) else ""])
+    for r_list in baseline_runs_all:
+        for q in r_list:
+            _per_run_rows.append(
+                [_kind_name[q["kind"]], q["fold"], q["seed"], q["n_train"],
+                 q["n_val"], q.get("best_epoch", ""), round(q["acc"], 4),
+                 round(q["ece"], 4) if np.isfinite(
+                     q.get("ece", np.nan)) else "",
+                 round(q["u"], 4) if np.isfinite(
+                     q.get("u", np.nan)) else ""])
+    write_csv(os.path.join(RESULTS, "per_run_accuracies.csv"),
+              ["model", "fold", "seed", "n_train", "n_val", "best_epoch",
+               "val_acc", "val_ece", "val_u"], _per_run_rows)
+    _hist_keys = ("epoch", "train_loss", "train_acc", "train_u",
+                  "val_loss", "val_acc", "val_ece", "val_u")
+    _hist_out = {}
+    for (_f, _s), _h in histories.items():
+        _hist_out["f%d_s%d" % (_f, _s)] = {
+            k: [round(_rec[k], 4) for _rec in _h] if k != "epoch"
+            else [_rec[k] for _rec in _h]
+            for k in _hist_keys}
+    with open(os.path.join(RESULTS, "learning_histories.json"), "w") as fh:
+        json.dump(_hist_out, fh, separators=(",", ":"))
+    # end per-run export
     write_csv(os.path.join(RESULTS, "learning_hyperparameters.csv"),
               ["hyperparameter", "value", "note"],
               [["n_classes", 4, "severity classes"],
