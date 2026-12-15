@@ -37,8 +37,8 @@ spans of the wrong length, stays lumped into a handful of grouped elements,
 and girder section properties that are not physically consistent with the
 41 m x 4 m steel box. Calibrating such a model against the published
 measured frequencies leaves roughly a 9 % mean absolute error with a
-systematic soft bias (up to 17 % on single modes) - too large to support
-the damage-sensitivity claims of the study. The model here therefore starts
+systematic soft bias (up to 17 % on single modes) - too large to support the
+damage-sensitivity claims of the study. The model here therefore starts
 from the documented bridge arrangement and re-derives everything - geometry,
 cable topology, section properties, boundary conditions, dead-load state -
 from published sources, and verifies each property automatically.
@@ -346,6 +346,35 @@ in the order they would strengthen the conclusions:
   head on genuinely different structures;
 - retraining on measured records from the installed Sutong SHM system when
   such data become available for research use.
+
+## Revision addenda (v1.0.2)
+
+The minor-revision cycle of the accompanying paper (manuscript 6920308)
+added the following analysis artefacts to the archive. Every one of them
+was computed from the regenerated dataset and the archived best-epoch
+models of the same pipeline - no result of stages 1-4 changed:
+
+* `scripts/probe_binary.py` with outputs `results/binary_probe.csv`,
+  `results/binary_probe_summary.json` and
+  `results/fold_family_composition.csv` - the fully specified binary
+  healthy-vs-damaged logistic probe of Section 8.3 of the revised paper
+  (strict per-fold protocol, plus the leakage-free healthy-record-split
+  evaluation of the nine healthy windows) and the per-fold family lists
+  of the cross-validation protocol;
+* `scripts/uncertainty_group_stats.py` with output
+  `results/uncertainty_group_stats.csv` (and
+  `results/uncertainty_group_summary.json`) - per-window grouped
+  uncertainty and calibration statistics evaluated from the 15 archived
+  best-epoch models: mean u on correct vs incorrect predictions, mean u
+  per true class, and the 10-bin reliability data;
+* `results/per_run_accuracies.csv` - the fold/seed-granular accuracies
+  behind every mean +/- std table of the paper (PI-DL, the four
+  ablations, and the five baselines under the identical 15 fold-seed
+  runs), exported by the additive block of `scripts/run_learning.py`;
+* `results/learning_histories.json` - the per-epoch training histories
+  of the 15 PI-DL runs (columnar format), backing the fixed-final-epoch
+  comparison of the revision (epoch 119: 34.7 % accuracy, ECE 0.153,
+  mean u 0.757).
 
 ## Sources
 
