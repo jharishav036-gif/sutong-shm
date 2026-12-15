@@ -37,8 +37,8 @@ spans of the wrong length, stays lumped into a handful of grouped elements,
 and girder section properties that are not physically consistent with the
 41 m x 4 m steel box. Calibrating such a model against the published
 measured frequencies leaves roughly a 9 % mean absolute error with a
-systematic soft bias (up to 17 % on single modes) - too large to support the
-damage-sensitivity claims of the study. The model here therefore starts
+systematic soft bias (up to 17 % on single modes) - too large to support
+the damage-sensitivity claims of the study. The model here therefore starts
 from the documented bridge arrangement and re-derives everything - geometry,
 cable topology, section properties, boundary conditions, dead-load state -
 from published sources, and verifies each property automatically.
